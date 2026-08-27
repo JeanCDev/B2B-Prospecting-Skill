@@ -1,6 +1,6 @@
 # Expansão de prospecção por setor — workflow "engatilhado"
 
-Quando o Jean pede para **buscar mais empresas do mesmo ramo** ("vamos buscar mais empresas nesse ramo", "procure por empresas menores / menos tempo de mercado / landing ruim ou sistema legado sem WhatsApp", "deixe engatilhado pro enriquecimento depois"), NÃO é triagem de fila (ver `batch-triage.md`) — é **caça proativa de novos candidatos** com verificação técnica rápida e registro no pipeline para enriquecimento futuro.
+Quando o Jean pede para **buscar mais empresas do mesmo ramo** ("vamos buscar mais empresas nesse ramo", "procure por empresas menores / menos tempo de mercado / landing ruim ou sistema legado sem WhatsApp", "deixe engatilhado pro enriquecimento depois"), NÃO é triagem de fila — é **caça proativa de novos candidatos** com verificação técnica rápida e registro no pipeline para enriquecimento futuro.
 
 ## Critérios de qualificação (o que o Jean pede)
 

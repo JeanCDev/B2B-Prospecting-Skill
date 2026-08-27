@@ -1,11 +1,10 @@
 # Captura exaustiva de e-mails de contato (playbook)
 
 Objetivo: levantar **TODOS** os e-mails públicos de contato de uma empresa-alvo
-e separar o que é CONFIRMADO (com fonte) do que é INFERIDO (padrão). O usuário
-(JEAN) exige que o dossiê pegue "todos os e-mails" — uma passada que só olha a
-página /contato e o footer **falha** porque e-mails ficam escondidos em
-subpáginas, ofuscação, FAQs e redes sociais. Validação: case Exto (04/08), onde
-7 e-mails reais foram confirmados depois de uma passada anterior que só tinha 1.
+e separar o que é CONFIRMADO (com fonte) do que é INFERIDO (padrão). Uma simples passada
+pela página /contato e footer **falha** porque e-mails ficam escondidos em subpáginas,
+ofuscação, FAQs e redes sociais. Validação: em casos reais, uma busca exaustiva revelou
+6-7 e-mails adicionais que uma passagem inicial teria perdido.
 
 ## Checklist de fontes (em ordem de rendimento)
 
@@ -19,10 +18,8 @@ subpáginas, ofuscação, FAQs e redes sociais. Validação: case Exto (04/08), 
 2. **Ofuscação Cloudflare (`data-cfemail`)**: sites protegidos por Cloudflare
    renderizam e-mails como `[email protected]` e guardam o endereço real em
    atributos `data-cfemail` (hex). Decodificar com `scripts/cfemail_decode.py`.
-   Foi assim que a Exto revelou o e-mail do **Encarregado de Dados (LGPD)**:
-   `canaldpo@exto.com.br` e `dpo@exto.com.br`, na política de privacidade.
    **Sempre checar a página de privacidade/LGPD** — a LGPD obriga a empresa a
-   publicar um canal do DPO.
+   publicar um canal do DPO (Encarregado de Dados).
 
 3. **HTML gigante em UMA linha**: páginas WordPress/Elementor têm o corpo em
    uma linha única; `read_file` trunca e `grep` do terminal pode ser bloqueado.
@@ -35,38 +32,33 @@ subpáginas, ofuscação, FAQs e redes sociais. Validação: case Exto (04/08), 
    ```
 
 4. **Reclame Aqui — página FAQ**: a FAQ oficial costuma publicar o e-mail do
-   serviço + SLA ("acompanhe pelo atendimento@..., prazo 24h úteis"). Exto:
-   `atendimento@exto.com.br` (pós-venda/2ª via boleto).
+   serviço + SLA ("acompanhe pelo atendimento@..., prazo 24h úteis").
 
 5. **Facebook da empresa → aba "Contact info"**: expõe e-mails setoriais
-   oficiais. Exto: `comercial@exto.com.br`.
+   oficiais (comercial, atendimento, suporte, etc.).
 
 6. **LinkedIn da empresa (página oficial + posts)**: posts de **vagas**
-   publicam e-mail de RH (`curriculos@exto.com.br` em vários posts), além de
-   confirmar cargos (ex.: "apresentação do nosso diretor comercial, Lourenço
-   Sardinha" — confirma o decisor e o cargo real).
+   publicam e-mails de RH, além de confirmar cargos e decisores da empresa.
 
 7. **Instagram/Facebook oficiais — posts de recrutamento de corretores/vagas**:
-   expõem e-mails individuais (`douglas@exto.com.br` — Ger. Vendas;
-   `schimidt.telles@exto.com.br` — corretor).
+   expõem e-mails individuais de funcionários e gestores.
 
 8. **Diretórios de CNPJ** (cnpja, mestregeo) — às vezes listam e-mail de
-   sócios/diretores (ver `references/viiv-case.md`).
+   sócios/diretores.
 
 ## Enumeração de subdomínios (infra de e-mail + portais ocultos)
 
-crt.sh pode dar 404; **CertSpotter API funciona**:
+**CertSpotter API funciona melhor que crt.sh:**
 ```
 https://api.certspotter.com/v1/issuances?domain=<dominio>&include_subdomains=true&expand=dns_names
 ```
-Interpretação dos achados (case Exto):
+Interpretação dos achados:
 - `webmail.<dom>` → e-mail hospedado pela própria empresa → confirma que
   `@dom` é inbox real (bom sinal pro pitch e pra validar padrão).
 - `r.<dom>` / `r.e.<dom>` → subdomínios de **tracking de e-mail marketing**
   (opens/clicks do CRM) — revela que usam plataforma transacional.
-- Portal oculto em subdomínio (`clientes.exto.com.br` = portal **Mega ERP**,
-  ASP.NET/DevExpress tema `MegaLayout`) → nova superfície white-label pra
-  fragmentação de sistemas e pro pitch.
+- Portal oculto em subdomínio (ex.: `clientes.<empresa>.com.br`) → nova superfície
+  white-label que pode ser foco do pitch de integração.
 
 ## Higiene de dados no dossiê (regra)
 
@@ -79,11 +71,10 @@ Interpretação dos achados (case Exto):
 
 ## PITFALL — inferir padrão a partir da amostra ERRADA
 
-Case Exto: o padrão `nome.sobrenome@exto.com.br` vinha de um **corretor**
-(`schimidt.telles@`). Corretores/terceiros podem usar padrão diferente do
-corporativo. Na Exto conviviam DOIS padrões: `nome@exto.com.br` (funcionários)
-e `nome.sobrenome@exto.com.br` (corretores). **Antes de extrapolar o padrão
-pra decisores, verificar o cargo/função da pessoa que originou a amostra.**
+Um padrão pode vir de um **corretor/terceiro**, não funcionário corporativo.
+Corretores/parceiros podem usar padrão diferente do corporativo (ex.: `nome@dom.br` 
+vs `nome.sobrenome@dom.br`). **Antes de extrapolar o padrão pra decisores,
+verificar o cargo/função da pessoa que originou a amostra.**
 
 ## Pitfalls de ferramenta
 

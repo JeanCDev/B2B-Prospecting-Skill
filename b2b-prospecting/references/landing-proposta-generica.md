@@ -1,7 +1,6 @@
 Landing page proposta genérica (Solanis ⇄ WhatsApp)
 
-Padrão validado 03/08/2026 e **reestilizado em 17/08/2026 para a identidade visual da Solanis** (produto que o Jean vende — ver seção "POSICIONAMENTO DO PRODUTO" na SKILL.md). Quando Jean pedir
-"criar landing page proposta genérica" / "página estática para vender integração",
+Quando Jean pedir "criar landing page proposta genérica" / "página estática para vender integração",
 reproduzir este modelo. Servir também como base para **variante por setor**
 (loteadora, imobiliária, alto ticket) trocando bloco "Para quem" exemplos.
 

@@ -15,14 +15,14 @@
 >    https://twogetherapp.cloud/crm/ · Combo → os dois links.
 > 6. NUNCA citar a implantação de R$ 2.000 (só em follow-up/proposta).
 > 7. Não mencionar Twogether nem nome do vendedor.
-> 8. **FECHAMENTO PADRÃO (decisão Jean 26/08):** TODAS as cópias terminam com:
+> 8. **FECHAMENTO PADRÃO:** TODAS as cópias terminam com:
 >    (a) "Vocês já usam alguma solução dessas?" e (b) "Se tiverem interesse, podemos
 >    marcar uma reunião pra apresentar a plataforma." + (c) "Saiba mais: <link>".
 >    Na mensagem COMBO, a pergunta é ÚNICA ("Vocês já usam alguma solução dessas?"),
 >    a reunião propõe "as duas plataformas" e o link traz os dois. Não usar a
 >    pergunta antiga "Vocês já usam algum sistema desse tipo?".
 >
-> ⚠️ **FORMATO DE ENTREGA (decisão Jean 26/08):** quando a mensagem de apresentação
+> ⚠️ **FORMATO DE ENTREGA:** quando a mensagem de apresentação
 > é a MESMA para várias empresas, o agente NÃO repete o bloco por empresa. Entrega
 > **UM ÚNICO bloco de código** com o texto + **uma lista de contatos** (nome + wa.me)
 > abaixo, fora do bloco. Isso economiza tokens e evita repetição. Só faz blocos
@@ -31,7 +31,7 @@
 > ```text
 > <texto único da apresentação>
 > ```
-> 📍 BKS: https://wa.me/5547999433333 · SS&B: https://wa.me/5547991387939 · Becker: https://wa.me/5547996310700 · Auersvaldt: https://wa.me/5547997177644
+> 📍 [Empresa A]: https://wa.me/[NUMERO] · [Empresa B]: https://wa.me/[NUMERO] · [Empresa C]: https://wa.me/[NUMERO]
 
 ---
 

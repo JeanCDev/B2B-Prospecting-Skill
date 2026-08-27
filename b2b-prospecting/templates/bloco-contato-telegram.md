@@ -3,6 +3,9 @@
 Use ESTE formato (aprovado pelo Jean em 14/08) sempre que entregar mensagens de
 abordagem (WhatsApp / LinkedIn / Instagram) no chat do Telegram.
 
+Para mensagens LinkedIn, consultar primeiro `templates/linkedin-messages.md`, que
+contém os modelos de convite, follow-up/mensagem longa e a ordem de entrega.
+
 ## Regras de ouro (nao negociaveis)
 - **Mensagens DENTRO de blocos de codigo (```), metadados FORA.**
 - Cada mensagem em seu PROPRIO bloco de codigo separado.

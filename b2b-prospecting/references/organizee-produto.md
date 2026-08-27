@@ -1,20 +1,14 @@
 # Organizee — Dossiê do produto (dados reais do site oficial)
 
-Produto próprio do Jean (portfólio B2B: automação de WhatsApp, landing pages, **Organizee**).
 Fonte: extraído de https://organizee.vercel.app em 06/08/2026. Usar este dossiê para qualquer
 campanha de prospecção/venda do Organizee — substitui estimativas anteriores.
 
-## O que é
-SaaS de **gestão de documentos na nuvem** com busca inteligente por conteúdo + **OCR**
-(texto em imagens e PDFs escaneados). Posicionamento oficial: *"Encontre qualquer documento
-em segundos"* — busca por palavra/frase dentro do documento, não só por nome de arquivo.
-
-- **Landing:** https://organizee.vercel.app · **App/plataforma:** https://platform.organizee.cloud (cadastro em /register)
-- **6 recursos:** busca inteligente (OCR) · compartilhamento por e-mail · segurança avançada (criptografia, controle de acesso, backups) · armazenamento na nuvem · controle de auditoria (quem acessou/modificou/compartilhou) · relatórios e estatísticas.
-- **Como funciona (3 passos):** upload (drag&drop ou conectar storage existente) → indexação automática → busca.
-- **Formatos:** PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX, JPG/PNG/TIFF, TXT/RTF, e-mails + anexos.
-- **Benefícios (gatilhos de venda do próprio site):** reduza **até 90%** o tempo procurando documentos · **ROI < 3 meses** · workflows de aprovação/revisão · menos papel (sustentabilidade).
-- **Contato:** WhatsApp (form na landing) · atendimento Seg–Sex 8h–18h, Sáb 9h–13h.
+**SaaS de gestão de documentos na nuvem** com **OCR** e busca inteligente por conteúdo.
+- **Landing:** https://organizee.vercel.app · **App:** https://platform.organizee.cloud
+- **Posicionamento:** *"Encontre qualquer documento em segundos"* (busca por conteúdo, não só nome de arquivo)
+- **Recursos principais:** OCR · compartilhamento · segurança/auditoria · workflows de aprovação · LGPD-compliant
+- **Formatos suportados:** PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX, JPG/PNG/TIFF, TXT, e-mails
+- **Contato:** WhatsApp (landing) · atendimento Seg–Sex 8h–18h, Sáb 9h–13h
 
 ## Prova social (clientes que aparecem no site)
 - Logos: **Innovate Experience, WN, Nise, Entwick, MEC**
@@ -53,10 +47,9 @@ Modelo de negócio = **implantação (setup único) + mensalidade recorrente**, 
 - Todos incluem suporte WhatsApp/e-mail.
 
 ### Modelo de e-mail de apresentação (reutilizável)
-- Template HTML em `references/email-organizee-apresentacao-template.html` (placeholders `[EMPRESA]` / `[NOME_DESTINATARIO]`).
+- **Template HTML:** `templates/email-organizee-apresentacao-template.html` (placeholders `[EMPRESA]` / `[NOME_DESTINATARIO]`).
 - **Regra de conteúdo (decisão 24/08):** no e-mail de **apresentação** NÃO se cita a taxa de implantação (R$ 2.000). Menciona-se só a mensalidade a partir de R$ 99/mês + sem fidelidade como diferencial vs GEDs caros. A implantação é tratada numa conversa/seguimento posterior, não no primeiro contato.
 - Ângulo do e-mail: (1) dor dos altos custos de GED tradicional (propostas opacas, implantação cara); (2) nosso valor inicial transparente (R$ 99/mês, sem fidelidade); (3) como funciona (OCR, busca, aprovações, auditoria/LGPD); (4) CTA WhatsApp (número do Jean, voz do prospect).
-- Exemplo real usado: FS Contadores / roberto@rostcontadores.com.br → `~/prospeccao/emails/email_robertorestcontadores.html`.
 
 ### Landing page (twogetherapp.cloud/organizee/)
 - Publicada em `https://twogetherapp.cloud/organizee/` (pasta `/var/www/html/organizee/index.html`), no mesmo padrão da landing da Solanis (`/crm/`).
@@ -64,7 +57,6 @@ Modelo de negócio = **implantação (setup único) + mensalidade recorrente**, 
 - Estrutura: hero (badge + H1 + stats) → Problema (3 cards) → Como funciona (3 passos) → Benefícios (4 cards) → **Planos** (Básico R$99 / Profissional R$299 / Empresarial R$699, com destaque no Profissional) → CTA final verde → footer.
 - **Regra de conteúdo (decisão 24/08):** a landing cita só a **mensalidade** (a partir de R$ 99/mês, sem fidelidade) como diferencial vs GEDs caros. A **taxa de implantação (R$ 2.000) NÃO aparece** na landing nem no e-mail de apresentação — só em conversa/seguimento.
 - Todos os CTAs apontam pro **número do Jean** (`wa.me/5547984952690`) com texto na voz do prospect.
-- Verificado no ar: `/organizee/` retorna 200, 7 links wa.me no número do Jean, sem typo "TwoTogether".
 
 ### Benchmarks de mercado (base da precificação — 24/08/2026)
 - **Implantação de software de gestão (PME, SaaS):** R$ 1.000 a R$ 20.000 (fonte: Tedsys/ERP).
@@ -79,22 +71,6 @@ Segmentos potenciais: escritórios de **contabilidade** (SPED/XML NF), **advocac
 **clínicas** (prontuários + LGPD), **imobiliárias/loteadoras** (contratos/matrículas), PMEs em geral.
 Perfil ideal: usa Drive/Dropbox "de qualquer jeito" OU ainda tem papel/pastas; 5–100 funcionários.
 Posicionamento oficial do site: **"Pensado para PMEs e escritórios contábeis"** — a bagunça do dia a dia vira operação organizada, rastreável e automática.
-
-## Capacidades detalhadas (copy oficial do produto — atualizado 23/08)
-Fonte: copy de produto enviada pelo Jean. Complementa os dados de preço/clientes acima.
-
-- **Tudo em um só lugar** — documentos, formulários, workflows e aprovações na mesma plataforma, sem pular entre sistemas.
-- **IA que entende seus documentos** — encontre qualquer arquivo pelo que ele *significa*, não só pelo nome.
-- **Gestão Documental Inteligente:** upload seguro em pastas hierárquicas; cada arquivo é **lido por OCR** (PDFs, imagens, escaneados), **descrito por IA** (resumo automático) e **indexado para busca** em segundos. Permissões granulares (visualizar/editar/administrar) por usuário, grupo ou workspace.
-- **Busca que entende o que você procura:** combina **busca textual** com **busca semântica por IA** — descreva o que precisa e a plataforma acha o doc certo, mesmo sem lembrar o título.
-- **Assistente de IA com acesso aos seus documentos:** converse com um assistente que *conhece o conteúdo da empresa*; responde sobre contratos, notas, relatórios, respeitando as permissões de cada usuário.
-- **Formulários sem complicação:** crie em minutos e compartilhe por link público **sem exigir cadastro** de quem responde; campos de **CNPJ e CEP preenchidos automaticamente** a partir de bases oficiais; respostas organizadas num só lugar.
-- **Automação de Processos (Workflows):** fluxos visuais que rodam sozinhos. Gatilhos: formulário enviado, documento carregado, horário agendado ou sob demanda. Ações: enviar e-mails/notificações, mover/organizar documentos, solicitar preenchimento de formulários em etapas, **pedir aprovações humanas**, conectar sistemas externos via webhook — tudo encadeado com condições e regras.
-- **Aprovações com controle e rastreabilidade:** pausas para aprovação humana dentro dos fluxos; aprovar/rejeitar/solicitar revisão na plataforma, com fila de pendências, prazos e registro de quem decidiu o quê.
-- **Dashboard e visibilidade total:** painel único com documentos, formulários, automações e aprovações em andamento; notificações em tempo real.
-- **Auditoria completa:** cada ação fica num histórico imutável (quem fez o quê e quando) — essencial para conformidade e segurança.
-- **Segurança e isolamento total:** cada empresa tem dados completamente separados, com permissões no detalhe e controle de acesso por função (**administrador, gestor, operador, somente leitura**).
-- **Feito para crescer:** nuvem nativa, multi-tenant com isolamento completo, infra preparada para escalar.
 
 ## Posicionamento vs concorrentes (argumentos prontos)
 - **vs Google Drive/Dropbox:** "Drive guarda; o Organizee **acha**" — busca por conteúdo (OCR), permissão e auditoria, LGPD-friendly.

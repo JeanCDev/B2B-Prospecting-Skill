@@ -49,7 +49,7 @@ Quando o Jean diz explicitamente *"mensagens devem ser agressivas com foco no p�
 ## Cobertura esperada (exemplo Viiv)
 - Central de Vendas: WhatsApp real.
 - Tulio (CEO), João Paulo (Finanças), Bruno (Novos Negócios), Marcelo (Marketing): e-mail + LinkedIn.
-- E-mails inferidos via padrão `nome.sobrenome@dominio.com.br` (ver `references/viiv-case.md`).
+- E-mails inferidos via padrão `nome.sobrenome@dominio.com.br`; validar sempre com fonte pública antes do uso.
 
 ### ⚠️ Correção do Jean (case Exto, 04/08): disparar para TODOS os e-mails confirmados
 Quando o Jean pedir "disparo em massa pra todos os e-mails", **não** restringir aos 2 principais

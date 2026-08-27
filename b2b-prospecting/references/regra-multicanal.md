@@ -40,7 +40,7 @@
 - Os avisos são **crons one-shot `no_agent`** com script `.sh` que imprime: empresa, mensagem pronta, link `wa.me` ou link do perfil LinkedIn.
 - **Lembretes para acessar a PÁGINA DA EMPRESA (regra Jean 07/08):** quando o aviso tem por objetivo o Jean **acessar a página da empresa** (LinkedIn company page, site, portal do cliente) e agir, o script **DEVE imprimir**:
   1. o **link direto da página** (URL completa, clicável), e
-  2. a **mensagem pronta seguindo o padrão de mensagem de página da empresa** (até 750 chars: prova de pesquisa + dor + solução + CTA — ver `linkedin-company-page-message.md`).
+  2. a **mensagem pronta seguindo o padrão de mensagem de página da empresa** (até 750 chars: prova de pesquisa + dor + solução + CTA — ver `templates/linkedin-messages.md`).
   Não entregar só "revisar a empresa X" — entregar o link + o texto. **Conexões LinkedIn mantêm o padrão próprio** (convite ≤200 chars, sem nome/cargo, validado por `validate_connection.py`). WhatsApp de lembrete pode ser mais detalhado (até ~600 chars) com link `wa.me` direto.
 - **Horários variados** (não todos iguais): intercalar WhatsApp e LinkedIn em horários diferentes para cada empresa; espaço de ~1h+ entre canais da mesma empresa.
 - Fuso: o cron do Hermes interpreta schedule em **UTC** (BRT = UTC−3). Ao agendar para Xh BRT, usar `X+3` no horário UTC.

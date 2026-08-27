@@ -1,93 +1,109 @@
-# Enriquecimento por redes sociais — perfis oficiais de empresa E de pessoas
+# Enriquecimento por redes sociais — perfis oficiais de empresa e decisores
 
-Camada de enriquecimento que COMPLEMENTA o fingerprint técnico (curl/portal) e o mapeamento de CNPJ. O objetivo é achar os **perfis sociais oficiais da empresa** (Instagram/Facebook/LinkedIn/X/TikTok/YouTube) e os **perfis pessoais dos decisores** (LinkedIn/Instagram/Facebook) para extrair o MÁXIMO de informação sobre quem decide e o que move a empresa.
+Camada de enriquecimento que complementa o fingerprint técnico e o mapeamento de CNPJ. O objetivo é localizar perfis sociais oficiais da empresa e perfis públicos dos decisores para entender porte, posicionamento, tom de comunicação, pessoas-chave e canais ativos de resposta.
 
-**Quando usar:** em todo enriquecimento (empresas engatilhadas, quentes, aguardando). Depois da camada técnica (portal/stack) e antes de montar o pitch — os perfis sociais revelam: porte real, grupo controlador, posicionamento, tom, pessoas-chave, canais ativos de resposta.
+**Quando usar:** em todo enriquecimento, depois da camada técnica e antes de montar o pitch.
 
-## 1. Perfis oficiais da EMPRESA (buscar TODOS)
+## 1. Perfis oficiais da empresa
 
-Padrão de busca (rodar para cada rede):
-```
-web_search "<nome da empresa>" instagram OR "@<handle>" 
+Buscar a empresa em todas as redes relevantes:
+
+```text
+web_search "<nome da empresa>" instagram OR "@<handle>"
 web_search "<nome da empresa>" facebook
 web_search "<nome da empresa>" linkedin company
-web_search "<nome da empresa>" twitter OR "X" OR youtube OR tiktok
+web_search "<nome da empresa>" twitter OR X OR youtube OR tiktok
 ```
 
-O que registrar por rede (se existir):
-- **Instagram**: handle oficial, nº de posts/seguidores, o que postam (obras? corretores? pós-venda? — revela se a marca trata o cliente só na venda), reels com funcionários (encarregado de obras, corretores → nomes reais de gatekeepers).
-- **Facebook**: página oficial, aba "Sobre" (endereço, CNPJ, ano de fundação às vezes), avaliações/comentários de clientes (SINAIS DE DOR!).
-- **LinkedIn (company)**: nº de funcionários (porte real), últimos posts, quem curte/segue, vagas abertas (revelam sistemas/áreas carentes — ex.: vaga de "analista de CRM" = dor de automação).
-- **X/Twitter, YouTube, TikTok**: se existirem, anotar handle; na maioria das loteadoras pequenas NÃO existem (ausência também é dado: pouca maturidade digital).
+Registrar, quando existir:
 
-**Pistas que valem ouro no Instagram da empresa:**
-- Reels com funcionários (nomes de corretores/encarregados → canais diretos).
-- Menção de "agência parceira" que gerencia as redes (possível contato indireto).
-- Hashtags de região/projeto (acham o público-alvo e parceiros).
+- **Instagram:** handle oficial, atividade, volume aproximado de publicações, temas dos posts e sinais de atendimento ao cliente.
+- **Facebook:** página oficial, informações públicas, avaliações e comentários que indiquem dores no atendimento.
+- **LinkedIn da empresa:** porte aproximado, publicações recentes, vagas abertas e áreas que possam indicar oportunidades de automação.
+- **X, YouTube e TikTok:** handle, atividade e relevância para o segmento.
 
-## 2. Perfis pessoais dos DECISORES (a camada que mais rende)
+### Pistas úteis
 
-Sequência:
-1. Primeiro achar os decisores via CNPJ (ver `email-harvesting.md`/`viiv-case.md` — cnpj.biz/econodata/advdinamico listam o quadro). Registro o NOME COMPLETO + cargo.
-2. Depois buscar o perfil pessoal de CADA nome:
+- Funcionários ou porta-vozes aparecem em vídeos e publicações.
+- Agência ou parceiro responsável pelas redes pode ser uma ponte de contato.
+- Hashtags de região, produto ou projeto ajudam a identificar público e parceiros.
+- Ausência de rede ativa também é um dado de maturidade digital, mas não substitui o fingerprint técnico.
+
+## 2. Perfis públicos dos decisores
+
+1. Localizar sócios, administradores e responsáveis pelas áreas relevantes usando fontes de CNPJ.
+2. Registrar nome completo e cargo somente quando confirmados.
+3. Buscar cada pessoa em fontes públicas:
+
+```text
+web_search "<Nome Sobrenome>" linkedin OR instagram OR facebook <cidade>
 ```
-web_search "\"<Nome Sobrenome>\" linkedin OR instagram OR facebook <cidade>"
+
+Registrar apenas informações profissionais e públicas:
+
+- **LinkedIn:** cargo atual, histórico profissional, empresas relacionadas, atividade e conexões em comum.
+- **Instagram:** atividade pública, relação com a empresa e conteúdo profissional.
+- **Facebook:** página ou perfil público, grupos profissionais e participação em eventos do setor.
+
+### Verificação de grupo empresarial
+
+Ao localizar um decisor, verificar em fontes públicas se ele participa de outras empresas. Registrar o grupo controlador no pipeline somente quando a relação estiver confirmada. Reavaliar o perfil do lead: grupos maiores podem ter orçamento maior, mas processo decisório mais lento.
+
+## 3. Google Business Profile
+
+Verificar e registrar o status da ficha pública da empresa:
+
+```text
+web_search "<nome da empresa> <cidade> avaliações OR estrelas OR Google"
+web_search "<nome da empresa> <cidade> Google Maps"
 ```
 
-O que extrair do perfil pessoal:
-- **LinkedIn**: cargo atual confirmado, histórico (outras empresas do grupo → entender a holding), conexões em comum, formação (ESALQ/etc = nível do decisor), nº de seguidores/conexões (perfil ativo = responde melhor).
-- **Instagram**: se é ativo, o que posta (vida pessoal × negócios), se segue a página da empresa, se tem postagens de projetos (decisor "de operação" vs "de bastidor").
-- **Facebook**: público/perfil, grupos que participa (ex.: associações de loteadores, SECOVI), check-ins em eventos do setor (FENEG, ExpoLoteamento...).
+Verificar:
 
-**REGRA DO GRUPO (a descoberta mais valiosa):** ao achar o decisor, SEMPRE checar se ele é sócio/diretor de OUTRAS empresas (`advdinamico.com.br/socios/<nome>` → lista "Sócio de N empresas"). 
-- Caso real (04/08/2026): Q3 Empreendimentos (Frutal/MG) parecia "empresa nova ~2020". O admin Florencio Queiroz Neto é sócio de **63 empresas** e Diretor Presidente do **Grupo Cerradão** (usina de cana/agronegócio); o sócio Raphael Queiroz de Queiroz (44 empresas) é do **Grupo Queiroz de Queiroz**. → A "empresa nova" é um **braço imobiliário de um grupo agro**. Isso muda o pitch: decisor é acostumado a investir, porte real é maior, e o "menos tempo de mercado" não se aplica à capacidade de pagamento.
-- Sempre registrar a holding/grupo no pipeline e reavaliar o score (empresa de grupo → decisão pode ser mais lenta, mas budget maior).
+- Ficha pública com endereço, categoria e avaliações.
+- Link `maps.app.goo.gl` ou `g.page` confirmado.
+- Fotos, horário, categoria e respostas às avaliações.
+- Widget ou botão do Maps no site oficial.
 
-## 3. Google Meu Negócio (GMB) — verificar SEMPRE e registrar status
+Registrar no pipeline, com fonte:
 
-**Passo obrigatório no enriquecimento** (Jean, 04/08/2026). Toda empresa do pipeline precisa ter o status GMB registrado. GMB é a **vitrine local de busca do Google** (a primeira coisa que o cliente vê ao digitar "<empresa> <cidade>") — sem ficha = perde cliente e credibilidade.
+```text
+GBP: SIM ([nota]★, [N_AVALIAÇÕES]) — fonte: [FONTE]
+GBP: NÃO CONFIRMADO — nenhuma ficha localizada na verificação
+```
 
-Como verificar (sem precisar de login):
-- `web_search "<nome da empresa> <cidade> avaliações OR estrelas OR \"Google\""` → posts/menções com "X estrelas no Google" confirmam ficha ativa (ex.: Cemara postou "5,0 estrelas no Google"; corretor da JVF postou "nota máxima no Google").
-- `web_search "<nome> <cidade> google maps"` → procurar link `maps.app.goo.gl` / `g.page` (ficha pública) vs apenas referência ao Maps.
-- Buscar `<nome> <cidade> no Google Maps direto` e ver se há ficha com endereço completo + categoria + avaliações.
-- Crossref com **44rev/outros agregadores** de ficha (mostram nota e nº de avaliações).
-- Verificar se o **próprio site** embute widget do Google (`widgets.google.com`, botão "Como chegar" com `maps.app.goo.gl`) — indício de ficha ativa.
+Se a ficha não existir ou estiver incompleta, registrar como oportunidade de criação ou otimização de presença local.
 
-**Registrar no pipeline (coluna `observacoes`):** `GMB: SIM (5,0★, N avaliacões) — fonte: post IG oficial` ou `GMB: NAO CONFIRMADO (sem ficha localizada)`.
+## 4. Canais ativos de resposta
 
-**REGRA DE NEGÓCIO (oferta de serviço):** se a empresa **NÃO possui** Google Meu Negócio ativo/completo → anotar no pipeline como **oportunidade de serviço** e **oferecer a criação/otimização do GMB** como serviço adicional junto do produto (mesmo funil, mais uma dor resolvida). GMB incompleto (sem fotos, sem categoria certa, sem avaliações respondidas) também é oportunidade de "otimização de ficha".
+- Verificar se a empresa responde comentários e mensagens no Instagram e Facebook.
+- Conferir o WhatsApp e os formulários disponíveis no site oficial.
+- Usar o LinkedIn como canal preferencial quando o decisor tiver perfil ativo.
+- Registrar cada canal com URL e fonte confirmadas.
 
-Status verificados em 04/08/2026 (empresas engatilhadas):
-- **Cemara**: GMB SIM — "5,0 estrelas no Google" (postado no IG oficial) + `maps.app.goo.gl` no site.
-- **JVF**: GMB SIM — "nota máxima no Google" (post de corretor parceiro) + ficha com endereço.
-- **Q3**: GMB NÃO CONFIRMADO (não localizei ficha própria; site do grupo QDQ tem WhatsApp mas sem botão GMB) → **oportunidade de serviço**.
-- **Le Mans (imobiliária)**: ficha presente (agregador 44rev) — o braço *urbanismo* a confirmar.
-- **Scopel**: GMB NÃO CONFIRMADO na verificação (site sem botão GMB/widget) → verificar melhor; **oportunidade potencial**.
-- **Setpar/Innovar/AVT**: GMB não confirmado de forma definitiva → revalidar no enriquecimento de cada uma.
+Exemplo genérico para `observacoes`:
 
-## 4. Canais ativos de resposta (para abordagem)
+```text
+IG: [URL] ([atividade]) · FB: [URL] · LI empresa: [porte/atividade] · Decisor: [nome/cargo/perfil] · Grupo: [confirmado ou não localizado] · GBP: [status/fonte]
+```
 
-- Verificar se a empresa RESPONDE no Instagram (posts de "fale conosco", DM ativo) e no WhatsApp do site.
-- Comentários no Facebook/Reclame Aqui mostram o tempo de resposta real do pós-venda.
-- Se o decisor tem LinkedIn ativo → canal preferencial (mensagem direta).
-- Anotar TUDO no `pipeline.csv` (coluna `observacoes`) com fonte: `IG:@q3empreendimentos (ativo, 15 projetos) · FB:/Q3empreendimentosimobiliarios · LI company 65 seg · Grupos: Cerradão (Florencio Q. Neto, 63 emp, USINA AGRO) + Queiroz de Queiroz (Raphael Q. de Q., 44 emp)`.
+## 5. Checklist de saída
 
-## 5. Checklist de saída (adicionar ao relatório HTML do Jean)
+Por empresa, incluir no relatório:
 
-Por empresa, no card:
-- 🔗 Instagram oficial (handle + o que postam)
-- 🔗 Facebook oficial (avaliações = dor?)
-- 🔗 LinkedIn empresa (porte real)
-- 👤 Decisores com perfil pessoal (nome + LinkedIn/IG + grupo/holding)
-- 🏢 Grupo controlador (se achado)
-- 🗺️ Google Meu Negócio (SIM/status + nota, ou **NÃO TEM → oportunidade de serviço**)
+- Instagram oficial e nível de atividade.
+- Facebook oficial e sinais de dor no atendimento.
+- LinkedIn da empresa e porte aproximado.
+- Decisores com perfis públicos confirmados.
+- Grupo controlador, quando confirmado.
+- Google Business Profile: status, nota, avaliações e oportunidade de serviço.
+- Fonte de cada informação registrada.
 
-## 6. Pitfalls
+## 6. Cuidados
 
-- **Homônimos**: Raphael Queiroz/Fabiana Raphael Queiroz aparecem em buscas — conferir cidade/cargo/empresa antes de registrar.
-- **Perfil da empresa vs perfil pessoal do mesmo nome**: distinguir (ex.: @grupoqueirozdequeiroz é da holding, não da Q3).
-- **Instagram da empresa gerido por agência**: posts podem não refletir cultura interna — usar com cautela.
-- **Não confundir porte**: empresa com "65 seguidores no LinkedIn" pode ser do mesmo grupo de uma usina com centenas de funcionários — o LinkedIn fraco da Q3 é do BRAÇO imobiliário, não do grupo todo.
-- **Ausência de rede social também é dado** (empresa pequena/legada = menos maturidade digital = mais aberta a ajuda de tecnologia), mas não substitui a verificação de portal/stack.
-- Buscar redes sociais NÃO substitui o fingerprint técnico — complementa (ver `engatilhado-hunting.md`).
+- Validar homônimos por cidade, cargo e empresa.
+- Diferenciar perfil oficial da empresa de perfil pessoal ou de grupo relacionado.
+- Tratar redes geridas por agência como evidência indireta.
+- Não registrar dados pessoais não necessários para a abordagem.
+- Não inferir cargo, grupo, telefone, e-mail ou problema a partir de sinais fracos.
+- Buscar redes sociais não substitui o fingerprint técnico; as duas camadas são complementares.
