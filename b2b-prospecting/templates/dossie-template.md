@@ -2,7 +2,7 @@
 
 > Gerado por [origem] em [DATA]
 > Produto-alvo: **[Organizee | Solanis]**
-> Status: [mapeado | contato | proposta | respondido | fechado | perdido]
+> Status: [mapeado | empresa pesquisada | contato | engajado | discovery | qualificado | demo | proposta_enviada | negociacao | ganho | perdido]
 
 **Razão social:** [razão social completa]
 **CNPJ:** [xx.xxx.xxx/xxxx-xx]
@@ -41,6 +41,23 @@
 - **Porta de entrada:** [WhatsApp / LinkedIn do decisor / e-mail]
 - **1º toque (consultivo, NÃO é pitch):** [mensagem que quebra o gelo + 1 pergunta aberta sobre como ele resolve a dor hoje]
 - **Pitch direto (pós-qualificação):** [produto + gancho de preço + link da landing; NÃO citar implantação R$ 2.000 no 1º toque]
+
+## 7️⃣ Estado da oportunidade (Sales Decision Engine)
+
+> Espelho das colunas estruturadas do pipeline (ver references/opportunity-state.md).
+> Mantenha atualizado a cada interação — é a fonte de decisão, não o observações.
+
+- **product:** [Organizee | Solanis | Combo | —]
+- **fit / intent:** [0–100] / [0–100]
+- **persona / authority:** [cargo/área] / [decisor | influencia | ponte | desconhecido]
+- **pain:** [dor em linguagem do prospect] · **pain_confirmed:** [true/false] · **pain_confidence:** [0–1]
+- **impact:** [tempo/dinheiro/risco] · **impact_confidence:** [0–1]
+- **urgency:** [alta/média/baixa/desconhecida] · **current_solution:** [manual/WA Business/outro]
+- **interest:** [alto/médio/baixo/desconhecido] · **budget_signal:** [positivo/negativo/desconhecido]
+- **objection:** [tipo: detalhe] · **loss_reason:** [se perdido]
+- **next_action:** [discover_pain | quantify_impact | propose_demo | prepare_proposal | follow_up | ...]
+- **next_action_reason:** [por que essa ação agora]
+- **last_interaction:** [data — canal]
 
 ## 8️⃣ Observações
 

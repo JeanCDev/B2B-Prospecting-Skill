@@ -74,7 +74,7 @@ Posicionamento oficial do site: **"Pensado para PMEs e escritórios contábeis"*
 
 ## Posicionamento vs concorrentes (argumentos prontos)
 - **vs Google Drive/Dropbox:** "Drive guarda; o Organizee **acha**" — busca por conteúdo (OCR), permissão e auditoria, LGPD-friendly.
-- **vs sistemas caros (Arquivei, Doc9, Makro, Selbetti):** "a partir de R$ 79/mês (anual), implantação em dias, sem fidelidade, ROI < 3 meses (caso I9Labs)".
+- **vs sistemas caros (Arquivei, Doc9, Makro, Selbetti):** "a partir de R$ 99/mês (ou ~R$ 79/mês no plano anual com 20% de desconto), implantação em dias, sem fidelidade, ROI < 3 meses (caso I9Labs)".
 - **vs papel/pastas:** busca em segundos, backup automático, acesso de qualquer lugar.
 - Diferencial forte p/ advogados/contadores: **auditoria + relatórios** (conformidade).
 

@@ -62,6 +62,19 @@ DOSSIES = os.path.join(PROSPECCAO, "dossies")
 PIPELINE = os.path.join(PROSPECCAO, "pipeline.csv")
 TEMPLATE = os.path.join(DOSSIES, "TEMPLATE.md")
 
+# Schema canônico (ver atualizar_pipeline.py / adicionar_leads.py).
+# Novas colunas de estado estruturado são append-only, defaults vazios.
+FULL_COLUMNS = [
+    "id", "empresa", "dominio", "setor", "cidade", "contato_principal",
+    "cargo", "canal", "status", "data_prospeccao", "dossie_path",
+    "observacoes", "score_quente",
+    "product", "fit", "intent", "persona", "authority", "pain",
+    "pain_confirmed", "pain_confidence", "impact", "impact_confidence",
+    "urgency", "current_solution", "technical_constraints", "budget_signal",
+    "interest", "objection_type", "objection_detail", "loss_reason",
+    "next_action", "next_action_reason", "last_interaction",
+]
+
 SLUG_RE = re.compile(r"[^a-z0-9]+")
 
 
@@ -159,7 +172,7 @@ def main():
         "[EMPRESA]": nome,
         "[nome]": nome,
         "[DATA]": hoje,
-        "[NOVO | MAPEADO | CONTATO | PROPOSTA | FECHADO]": "NOVO",
+        "[MAPEADO | EMPRESA PESQUISADA | CONTATO | ENGAJADO | DISCOVERY | QUALIFICADO | DEMO | PROPOSTA_ENVIADA | NEGOCIACAO | GANHO | PERDIDO]": "MAPEADO",
         "[site]": dados["dominio"] or "?",
         "[ex: Loteadora/Incorporadora]": "?",
         "[cidade]": dados["cidade"] or "?",
@@ -193,19 +206,27 @@ def main():
         "contato_principal": "",
         "cargo": "",
         "canal": "",
-        "status": "novo",
+        "status": "mapeado",
         "data_prospeccao": hoje,
         "dossie_path": path,
         "observacoes": "",
+        # estado estruturado (Sales Decision Engine) — defaults vazios
+        "product": "", "fit": "", "intent": "", "persona": "", "authority": "",
+        "pain": "", "pain_confirmed": "", "pain_confidence": "", "impact": "",
+        "impact_confidence": "", "urgency": "", "current_solution": "",
+        "technical_constraints": "", "budget_signal": "", "interest": "",
+        "objection_type": "", "objection_detail": "", "loss_reason": "",
+        "next_action": "", "next_action_reason": "", "last_interaction": "",
     }
-    fieldnames = list(row.keys())
+    row = {c: (row.get(c) or "") for c in FULL_COLUMNS}
     linhas = []
     if os.path.exists(PIPELINE):
-        with open(PIPELINE, newline="") as f:
+        with open(PIPELINE, newline="", encoding="utf-8-sig") as f:
             linhas = list(csv.DictReader(f))
     existe = False
     for i, l in enumerate(linhas):
         if l.get("empresa", "").strip().lower() == nome.lower():
+            l = {c: (l.get(c) or "") for c in FULL_COLUMNS}
             # atualiza só campos vazios/recém-conhecidos
             for k in row:
                 if not l.get(k) and row[k]:
@@ -215,8 +236,9 @@ def main():
             break
     if not existe:
         linhas.append(row)
-    with open(PIPELINE, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
+    linhas = [{c: (r.get(c) or "") for c in FULL_COLUMNS} for r in linhas]
+    with open(PIPELINE, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=FULL_COLUMNS)
         w.writeheader()
         w.writerows(linhas)
     print(f"  📊 pipeline atualizado ({'atualizado' if existe else 'adicionado'}): {PIPELINE}")

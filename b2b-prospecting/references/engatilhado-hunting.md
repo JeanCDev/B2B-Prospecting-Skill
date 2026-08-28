@@ -83,7 +83,7 @@ Toda rodada de engatilhamento deve terminar com o **score 0–100** de cada cand
 
 ## Saída para o Jean
 
-- Relatório HTML (cards escuros, padrão `email-html-patterns`) com 1 card por empresa, badge TOP para as melhores, enviado ao e-mail dele.
+- Relatório HTML (cards escuros, mesmo padrão visual dos templates de e-mail da skill) com 1 card por empresa, badge TOP para as melhores, enviado ao e-mail dele.
 - **Tabela de score** com os pesos e a nota final por empresa (ordem decrescente), destacando os MUITO QUENTE.
 - Resumo das lacunas: "JVF e Le Mans usam o MESMO portal UAÚ — um pitch serve pra duas", "Scopel usa Quéops — template da Constroi pronto".
 - Encerrar perguntando qual TOP enriquecer primeiro (decisores + e-mails + pitch).

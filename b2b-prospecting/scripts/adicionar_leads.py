@@ -20,9 +20,20 @@ Campos faltantes são preenchidos com ''.
 import csv, json, os, shutil, sys
 
 PIPELINE = os.path.expanduser("~/prospeccao/pipeline.csv")
-CAMPOS = ["id", "empresa", "dominio", "setor", "cidade", "contato_principal",
-          "cargo", "canal", "status", "data_prospeccao", "dossie_path",
-          "observacoes", "score_quente"]
+
+# Schema canônico (ver atualizar_pipeline.py). Novas colunas de estado
+# estruturado são append-only, defaults vazios → compatível com CSV antigo.
+FULL_COLUMNS = [
+    "id", "empresa", "dominio", "setor", "cidade", "contato_principal",
+    "cargo", "canal", "status", "data_prospeccao", "dossie_path",
+    "observacoes", "score_quente",
+    "product", "fit", "intent", "persona", "authority", "pain",
+    "pain_confirmed", "pain_confidence", "impact", "impact_confidence",
+    "urgency", "current_solution", "technical_constraints", "budget_signal",
+    "interest", "objection_type", "objection_detail", "loss_reason",
+    "next_action", "next_action_reason", "last_interaction",
+]
+CAMPOS = FULL_COLUMNS
 
 
 def load_leads(path):
@@ -43,12 +54,13 @@ def main():
 
     with open(PIPELINE, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
-    header = list(rows[0].keys())
+    # Normaliza linhas existentes para o schema completo (mantém valores).
+    rows = [{c: (r.get(c) or "") for c in FULL_COLUMNS} for r in rows]
     existentes = {r.get("id") for r in rows}
 
     add = []
     for n in novas:
-        rec = {c: (n.get(c) or "") for c in CAMPOS}
+        rec = {c: (n.get(c) or "") for c in FULL_COLUMNS}
         if rec["id"] in existentes:
             print(f"⏭️  pula {rec['id']} (ja existe)")
             continue
@@ -61,7 +73,7 @@ def main():
     shutil.copy(PIPELINE, PIPELINE + ".bak")
     rows.extend(add)
     with open(PIPELINE, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=header, lineterminator="\r\n",
+        w = csv.DictWriter(f, fieldnames=FULL_COLUMNS, lineterminator="\r\n",
                            quoting=csv.QUOTE_MINIMAL)
         w.writeheader()
         w.writerows(rows)

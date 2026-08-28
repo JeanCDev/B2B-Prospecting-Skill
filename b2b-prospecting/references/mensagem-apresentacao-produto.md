@@ -1,19 +1,22 @@
-# Mensagem de Apresentação do Produto (pós-quebra-gelo)
+# Mensagem de Apresentação do Produto (pós-descoberta)
 
-> Uso: o Jean manda a mensagem de 1º toque canônica (redirecionamento ao setor
-> comercial/compras) e, APÓS o retorno do prospect, pede a "mensagem de
-> apresentação do produto". O agente então escolhe o produto (Organizee ou
-> Solanis) e o segmento abaixo e entrega o texto PRONTO PRA COPIAR.
+> Uso: após o **primeiro contato consultivo** (`references/outbound-first-contact.md`)
+> e a **resposta do prospect**, o Jean pode pedir a "mensagem de apresentação do
+> produto". O agente então escolhe o produto (Organizee ou Solanis) e o segmento
+> abaixo e entrega o texto PRONTO PRA COPIAR.
 >
 > REGRAS (decisão Jean 25–26/08):
 > 1. NÃO se apresentar (nada de "sou o Jean" / "da Twogether").
 > 2. Citar o produto direto ("Trabalho com a Organizee..." / "Trabalho com a Solanis...").
 > 3. NÃO deixar aberto/vago — ser específico sobre o que é e o gancho de preço.
-> 4. Diferencial de preço na mensagem (Organizee: "a partir de R$ 99/mês, sem fidelidade").
+> 4. Diferencial de preço na mensagem — valores oficiais em
+>    `references/organizee-produto.md` (ex.: Organizee "a partir de R$ 99/mês, sem
+>    fidelidade"). Não invente desconto.
 > 5. **Link da landing:** TODAS as cópias terminam com "Saiba mais: <link>" —
 >    Organizee → https://twogetherapp.cloud/organizee/ · Solanis →
 >    https://twogetherapp.cloud/crm/ · Combo → os dois links.
-> 6. NUNCA citar a implantação de R$ 2.000 (só em follow-up/proposta).
+> 6. NUNCA citar a implantação (regra em `references/pitfalls.md` / dossiê
+>    Organizee) — só em follow-up/proposta.
 > 7. Não mencionar Twogether nem nome do vendedor.
 > 8. **FECHAMENTO PADRÃO:** TODAS as cópias terminam com:
 >    (a) "Vocês já usam alguma solução dessas?" e (b) "Se tiverem interesse, podemos
@@ -166,7 +169,7 @@ Saiba mais: https://twogetherapp.cloud/organizee/ e https://twogetherapp.cloud/c
 
 ## 📌 COMO O AGENTE ESCOLHE (fluxo)
 
-1. Jean mandou 1º toque canônico → prospect respondeu.
+1. Jean mandou 1º toque consultivo → prospect respondeu.
 2. Jean pede "mensagem de apresentação do produto" (ou "pitch", ou "fala do produto").
 3. Agente decide produto:
    - Dor de DOCUMENTO / PROCESSO INTERNO / APROVAÇÃO → **Organizee**.

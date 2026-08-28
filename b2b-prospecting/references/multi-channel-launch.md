@@ -2,6 +2,11 @@
 
 Padrão validado no case Viiv (02/08/2026) quando o Jean pediu: *"personaliza a mensagem pra cada e-mail e canal, no formato de link pra abrir o canal específico + área pra copiar o texto, uma mensagem pra cada um em cada canal pra cobrir o máximo de terreno."*
 
+> **Modelo de canal (v2, adaptativo):** não dispare os 4 canais em todo lead por
+> padrão. Cada canal tem função (WhatsApp = conversa, e-mail = contexto/proposta,
+> LinkedIn = acesso ao decisor, Instagram = legitimidade). Escolha a sequência pelo
+> perfil do lead e pelo estado da oportunidade. Veja `references/multi-channel.md`.
+
 ## Quando usar
 - Há **vários alvos** (CEO + funcionários) e **vários canais** (WhatsApp, e-mail, LinkedIn).
 - O Jean quer disparar sozinho a partir de um único arquivo, abrindo cada canal com o texto já preenchido.
