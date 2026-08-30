@@ -24,6 +24,12 @@ SaaS de **atendimento multiagentes com IA**.
 - Organização de pós-venda e SAC
 - Histórico e visibilidade de interações
 
+## Preço (valor real praticado)
+
+- **Implementação Solanis: R$ 9.000** (escopo de implementação: mapeamento + desenho de fluxos + configuração de agentes IA + treinamento; usado nas propostas de 20/08 e 30/08/2026).
+- **Mensalidade da plataforma: à parte, SEM valor fixo publicado** — conforme uso/quantidade de usuários contratados. Em proposta, mencionar a existência da mensalidade sem cravar número; plano ideal se define após discovery.
+- ⚠️ A fórmula da skill `budget-proposal` (peso × taxa × horas) serve para o trabalho genérico; quando o serviço for implementação Solanis, usar o valor cheio de R$ 9.000 como referência de implementação.
+
 ## Prova social (clientes reais)
 Positivo, ExperienceAI, Pichau, RH Brasil, MultiPedidos, Leilões do Brasil, Prosperium, Keys Investimentos, Pingo.
 (Extraído de https://solanis.ai em 17/08/2026 — atualizar se houver novos clientes listados)
